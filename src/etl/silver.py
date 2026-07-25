@@ -5,10 +5,11 @@ variantes déjà connues d'après le brief projet. Ils sont volontairement
 incomplets — à compléter après le profilage réel des fichiers (étape 6,
 notebooks/profilage.ipynb). Ne pas deviner un mapping de colonne non observé.
 """
-import sys
+
+import logging
 import os
 import re
-import logging
+import sys
 
 import pandas as pd
 from sqlalchemy import text
@@ -141,7 +142,13 @@ def run_ventes(engine) -> dict:
     df = df.drop_duplicates()
     df = df.dropna(how="all")
 
-    for col in ("tarif_sans_dv", "tarif_avec_dv", "commission", "commission_iata", "frais_emission"):
+    for col in (
+        "tarif_sans_dv",
+        "tarif_avec_dv",
+        "commission",
+        "commission_iata",
+        "frais_emission",
+    ):
         if col in df.columns:
             df[col] = df[col].apply(clean_amount)
 

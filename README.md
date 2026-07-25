@@ -1,100 +1,97 @@
-# Élites Voyages — Entrepôt de données & pipeline ETL
+# Élites Voyages — Architecture décisionnelle
 
-Système décisionnel pour Élites Voyages (billetterie aérienne + assistance visa, deux agences).
-Architecture médaillon PostgreSQL (`bronze` → `silver` → `gold`) + ETL Python + restitution Streamlit.
+Système décisionnel pour **Élites Voyages** (billetterie aérienne + assistance visa, deux agences) :
+un entrepôt de données **médaillon** (Bronze → Silver → Gold) sous PostgreSQL, alimenté par un
+pipeline ETL Python, et — artefact principal du mémoire — un **agent conversationnel text-to-SQL**
+qui répond en français à des questions métier via une API FastAPI, sous garde-fous.
 
-Ce dépôt a été généré par un agent Cowork qui n'avait pas accès à un shell au moment de la génération.
-**Les commandes ci-dessous n'ont pas encore été exécutées** — à faire toi-même dans Antigravity, dans l'ordre.
+> **Référence de construction : [docs/PLAN_CONSTRUCTION.md](docs/PLAN_CONSTRUCTION.md)** — le projet
+> est découpé en 11 modules (M0 → M10). Pour chacun : But / Principe / Entrées→Sorties / Ce qu'on écrit /
+> Tests / *Definition of Done*. **Règle absolue : on ne démarre pas un module tant que le précédent n'a
+> pas atteint son *Definition of Done*.**
+
+## Principes directeurs
+
+1. **On ne corrige jamais une donnée là où on la lit.** Bronze est une photographie fidèle du fichier
+   source ; toute correction vit dans Silver, sous forme de règle écrite et testée (chaîne auditable).
+2. **Tout est rejouable** (idempotence) : effacer la base puis relancer une commande reconstruit
+   exactement le même entrepôt.
+3. **L'agent n'a jamais les clés** : il interroge la base via un compte en lecture seule, sur un
+   périmètre de tables déclaré. La sécurité est dans l'infrastructure, pas dans le prompt.
 
 ## État d'avancement
 
-| Étape | Statut |
-|---|---|
-| 0 — Outils | Fichiers prêts, commandes à exécuter (voir ci-dessous) |
-| 1 — Structure du projet | ✅ Fait (ce dépôt) |
-| 2 — Environnement virtuel | À exécuter |
-| 3 — Git + GitHub | Git local à initialiser ; push géré par toi (`evradchris0-tech`) |
-| 4 — Base + schémas médaillon | Script SQL prêt (`sql/01_tables.sql`), à exécuter |
-| 5 — Inventaire des sources | Bloqué : en attente des fichiers Excel réels dans `data/sources/` |
-| 6 — Profilage | Bloqué : idem |
-| 7 — Modèle dimensionnel | Ébauché dans `sql/01_tables.sql` (gold), à affiner après profilage |
-| 8-13 | Bloqués : nécessitent les fichiers réels et/ou confirmations métier (voir plus bas) |
+| Module | Sujet | Statut |
+|---|---|---|
+| M0 | Socle : dépôt, environnement, base | 🚧 en cours |
+| M1 | Bronze — ingestion brute | ⏳ bloqué (fichiers Excel réels absents de `data/raw/`) |
+| M2 | Anonymisation | ⏳ |
+| M3 | Silver — normalisation | ⏳ |
+| M4 | Qualité de données | ⏳ |
+| M5 | Gold — modèle dimensionnel | ⏳ |
+| M6 | Chargement PostgreSQL | ⏳ |
+| M7 | Orchestration (CLI) | ⏳ |
+| M8 | Restitution (Metabase) | ⏳ |
+| M9 | Agent text-to-SQL + API | ⏳ |
+| M10 | Évaluation A/B | ⏳ |
 
-## Étape 0 — Vérifier les outils
+À partir de M1, le pipeline a besoin des fichiers Excel réels (prospection / ventes / caisse), à
+déposer dans `data/raw/` (jamais versionnés — voir `.gitignore`).
+
+## Environnement (spécifique à cette machine)
+
+Deux écarts au plan, assumés et documentés :
+
+- **Python 3.14** — le plan visait 3.11/3.12 → voir [ADR 0002](docs/adr/0002-python-3-14-plutot-que-3-11-3-12.md).
+- **PostgreSQL 17.4 local** — le plan visait Docker `postgres:16` → voir [ADR 0001](docs/adr/0001-postgres-local-plutot-que-docker.md).
+
+## Démarrage
 
 ```bash
-python --version
-git --version
-psql --version
-```
-
-```bash
-git config --global user.name "evradchris0-tech"
-git config --global user.email "evradchris0@gmail.com"
-```
-
-## Étape 2 — Environnement virtuel
-
-```bash
-python -m venv .venv
-.venv\Scripts\activate          # Windows
-# source .venv/bin/activate     # macOS / Linux
+# 1. Environnement virtuel
+.venv\Scripts\activate
 pip install -r requirements.txt
-pip freeze > requirements.txt   # pour figer les versions exactes une fois installé
+
+# 2. Configuration
+copy .env.example .env        # puis renseigner PSEUDONYMIZATION_KEY, ANTHROPIC_API_KEY…
+
+# 3. Base de données (créée en M0)
+#   psql -U postgres -c "CREATE DATABASE elites_dw;"
+#   psql -U postgres -d elites_dw -f sql/01_tables.sql
+
+# 4. Vérifications
+pytest tests/unit             # unitaires (sans base)
+pytest tests/integration      # intégration : nécessite la base locale (SELECT 1, schémas médaillon)
+ruff check .                  # lint
 ```
 
-## Étape 3 — Git local
-
-Le `.gitignore` et la structure sont déjà en place. Reste à faire :
-
-```bash
-git init
-git add .
-git commit -m "chore: initialisation du projet"
-git branch -M main
-git remote add origin https://github.com/evradchris0-tech/elites-dw.git
-git push -u origin main
-```
-
-(Crée d'abord le dépôt vide `elites-dw` sous le compte `evradchris0-tech` sur GitHub.)
-
-## Étape 4 — Base de données
-
-1. Dans DBeaver/psql, connecte-toi à PostgreSQL (`localhost:5432`, utilisateur `postgres`).
-2. Crée la base :
-   ```sql
-   CREATE DATABASE elites_dw;
-   ```
-3. Reconnecte-toi à `elites_dw`, puis exécute `sql/01_tables.sql` (crée les schémas `bronze`/`silver`/`gold`, la table de rejets, et le modèle dimensionnel `gold`).
-4. Copie `.env.example` vers `.env`, renseigne ton mot de passe PostgreSQL réel. **`.env` n'est jamais commité** (voir `.gitignore`).
-
-## Étape 5 et suivantes — bloquées
-
-Les étapes 5 (inventaire), 6 (profilage), 8-13 (ETL bronze/silver/gold, orchestration, interface, validation) nécessitent :
-- les fichiers Excel réels de prospection / ventes / caisse, à déposer dans `data/sources/{prospection,ventes,caisse}/` ;
-- la confirmation des règles métier ci-dessous.
-
-Une fois les fichiers déposés, relance la conversation : le pipeline (`src/etl/`) et l'interface (`src/interface/app.py`) sont déjà écrits en squelette et seront complétés/affinés à partir des données réelles (mapping de colonnes, règles de nettoyage).
-
-## Points à confirmer avec l'agence (ne pas deviner)
-
-- Formule exacte du CA — hypothèse actuelle dans `src/etl/gold.py::compute_ca` : `tarif + DV + commission + commission IATA + frais d'émission`. `DV` = marge ajoutée par l'agence ? À confirmer.
-- Grain d'une ligne de prospection : une ligne par étape/relance, ou une ligne = un dossier mis à jour ?
-- Codes de prospection restants (`A.A`, `AKC`) — seul `A.R` = Ambassade de Russie est confirmé.
-- Traitement de la caisse : à ne lancer qu'après validation de ventes et prospection.
+> `make` n'est pas disponible sur cette machine : l'orchestration passera par la CLI Typer (M7).
+> Un `Makefile` reste fourni pour les environnements qui disposent de `make` (dont la CI).
 
 ## Structure
 
 ```
 elites-dw/
-├── data/sources/{prospection,ventes,caisse}/   # fichiers Excel bruts (ignorés par Git)
-├── notebooks/                                   # profilage.ipynb
-├── sql/                                         # 01_tables.sql
-├── src/etl/                                     # db.py, bronze.py, silver.py, gold.py, run_pipeline.py
-├── src/interface/                               # app.py (Streamlit)
-├── docs/                                        # inventaire_sources.md, dictionnaire_donnees.md
-├── logs/                                        # journaux d'exécution du pipeline
-├── requirements.txt
-├── .env.example
-└── README.md
+├── docs/
+│   ├── PLAN_CONSTRUCTION.md          # la référence (11 modules)
+│   ├── adr/                          # décisions d'architecture (dont les écarts au plan)
+│   ├── dictionnaire_donnees.md       # produit au profilage (M3)
+│   └── inventaire_sources.md         # produit à la réception des fichiers (M1)
+├── data/{raw,anonymized,samples}/    # raw/anonymized ignorés ; samples versionnés
+├── sql/                              # DDL du schéma médaillon (01_tables.sql)
+├── src/
+│   ├── config.py                     # configuration typée (pydantic-settings)
+│   ├── etl/                          # squelette hérité — migré module par module
+│   └── interface/                    # Streamlit hérité — remplacé par Metabase (M8)
+├── tests/{unit,integration,fixtures}/
+├── .github/workflows/ci.yml          # ruff + pytest à chaque push
+├── .pre-commit-config.yaml
+├── pyproject.toml                    # ruff + pytest
+└── requirements.txt                  # figé (pip freeze)
 ```
+
+## Sécurité
+
+Aucune donnée réelle, aucun nom de client, aucune clé d'API dans le dépôt. `.env` et tout `*.xlsx`
+sont ignorés (seuls les échantillons anonymisés de `data/samples/` sont versionnés). Un secret poussé
+sur GitHub reste dans l'historique : en cas d'accident, **révoquer la clé chez le fournisseur**.

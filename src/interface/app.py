@@ -2,8 +2,9 @@
 
 Lancer : streamlit run src/interface/app.py
 """
-import sys
+
 import os
+import sys
 
 import pandas as pd
 import streamlit as st
@@ -38,7 +39,10 @@ if ventes.empty and caisse.empty and prospection.empty:
     st.stop()
 
 col1, col2, col3 = st.columns(3)
-col1.metric("CA total (ventes)", f"{ventes['ca'].sum():,.0f}" if "ca" in ventes.columns and not ventes.empty else "—")
+col1.metric(
+    "CA total (ventes)",
+    f"{ventes['ca'].sum():,.0f}" if "ca" in ventes.columns and not ventes.empty else "—",
+)
 col2.metric("Nb billets vendus", len(ventes))
 if not caisse.empty and "montant" in caisse.columns:
     encaisse = caisse.loc[caisse["type_mouvement"] == "encaissement", "montant"].sum()

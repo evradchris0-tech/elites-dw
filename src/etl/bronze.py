@@ -4,11 +4,12 @@ Chaque fichier de data/sources/{prospection,ventes,caisse}/ est chargé tel quel
 dans bronze.{source}_raw, avec deux colonnes de traçabilité : source_file et
 ingested_at. Aucune règle de nettoyage ici (voir silver.py).
 """
-import sys
-import os
-import glob
+
 import datetime
+import glob
 import logging
+import os
+import sys
 
 import pandas as pd
 
@@ -36,7 +37,9 @@ def run() -> dict:
             df = pd.read_excel(f)
             df["source_file"] = f
             df["ingested_at"] = datetime.datetime.now()
-            df.to_sql(f"{source_name}_raw", engine, schema="bronze", if_exists="append", index=False)
+            df.to_sql(
+                f"{source_name}_raw", engine, schema="bronze", if_exists="append", index=False
+            )
             total_rows += len(df)
             logger.info("Ingéré %s : %d lignes -> bronze.%s_raw", f, len(df), source_name)
         if not files:

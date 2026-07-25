@@ -3,9 +3,10 @@
 La formule du CA n'est pas confirmée par l'agence — voir compute_ca() ci-dessous
 et le TODO dans README.md. Ne pas la considérer comme définitive.
 """
-import sys
-import os
+
 import logging
+import os
+import sys
 
 import pandas as pd
 
@@ -68,12 +69,27 @@ def run() -> dict:
     engine = get_engine()
     summary = {}
 
-    ventes = pd.read_sql_table("ventes", engine, schema="silver") if _table_exists(engine, "silver", "ventes") else pd.DataFrame()
-    prospection = pd.read_sql_table("prospection", engine, schema="silver") if _table_exists(engine, "silver", "prospection") else pd.DataFrame()
-    caisse = pd.read_sql_table("caisse", engine, schema="silver") if _table_exists(engine, "silver", "caisse") else pd.DataFrame()
+    ventes = (
+        pd.read_sql_table("ventes", engine, schema="silver")
+        if _table_exists(engine, "silver", "ventes")
+        else pd.DataFrame()
+    )
+    prospection = (
+        pd.read_sql_table("prospection", engine, schema="silver")
+        if _table_exists(engine, "silver", "prospection")
+        else pd.DataFrame()
+    )
+    caisse = (
+        pd.read_sql_table("caisse", engine, schema="silver")
+        if _table_exists(engine, "silver", "caisse")
+        else pd.DataFrame()
+    )
 
     if ventes.empty and prospection.empty and caisse.empty:
-        logger.warning("Aucune donnée silver disponible — gold non alimenté (pipeline pas encore exécuté sur données réelles).")
+        logger.warning(
+            "Aucune donnée silver disponible — gold non alimenté "
+            "(pipeline pas encore exécuté sur données réelles)."
+        )
         return {"dimensions": 0, "fact_vente": 0, "fact_prospection": 0, "fact_caisse": 0}
 
     # TODO : construire les dimensions (dim_client, dim_agent, dim_agence, dim_compagnie,
@@ -95,6 +111,7 @@ def run() -> dict:
 
 def _table_exists(engine, schema: str, table: str) -> bool:
     from sqlalchemy import inspect
+
     return table in inspect(engine).get_table_names(schema=schema)
 
 

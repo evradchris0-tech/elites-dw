@@ -1,0 +1,18 @@
+[project]
+name = "elites-dw"
+version = "0.0.0"
+description = "Architecture décisionnelle Élites Voyages — entrepôt médaillon + agent text-to-SQL"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 100
+# Cible de compatibilité du code (l'exécution réelle se fait en 3.14, voir docs/adr/0002).
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"

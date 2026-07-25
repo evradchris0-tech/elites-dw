@@ -1,5 +1,26 @@
+# --- Python ---
 .venv/
-data/
 __pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Secrets / configuration locale ---
 .env
+
+# --- Notebooks ---
 .ipynb_checkpoints/
+
+# --- Données réelles : JAMAIS versionnées (aucun nom de client dans le dépôt) ---
+data/raw/
+data/anonymized/
+data/sources/
+*.xlsx
+# Exception : petits échantillons anonymisés, volontairement versionnés
+!data/samples/*.xlsx
+
+# --- OS / IDE ---
+.DS_Store
+Thumbs.db

@@ -3,15 +3,16 @@
 Usage : python src/etl/run_pipeline.py
 Écrit un résumé (début, fin, volumes, rejets) dans logs/pipeline_<horodatage>.log
 """
-import sys
-import os
+
 import datetime
 import logging
+import os
+import sys
 
 sys.path.append(os.path.dirname(__file__))
 import bronze  # noqa: E402
-import silver  # noqa: E402
 import gold  # noqa: E402
+import silver  # noqa: E402
 
 LOG_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "logs")
 
