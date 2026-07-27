@@ -64,6 +64,9 @@ def ingest_source(engine, source: str, data_dir: str) -> dict:
         return {"fichiers": 0, "lignes": 0}
     frames = [read_file(f) for f in files]
     frames = [f for f in frames if not f.empty]
+    if not frames:
+        logger.warning("{} : aucune feuille exploitable dans {} fichier(s)", source, len(files))
+        return {"fichiers": len(files), "lignes": 0}
     combined = pd.concat(frames, ignore_index=True)
     combined["ingested_at"] = datetime.datetime.now()
     table = f"{source}_raw"

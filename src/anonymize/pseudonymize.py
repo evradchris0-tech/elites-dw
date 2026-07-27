@@ -1,7 +1,7 @@
 """Pseudonymisation déterministe (HMAC-SHA256) des données personnelles.
 
 Déterministe : le même nom (aux variantes de casse et d'espaces près) donne
-toujours le même code, ex. `CLI_a3f9c1` — indispensable pour rapprocher un
+toujours le même code, ex. `CLI_a3f9c1b2e4` — indispensable pour rapprocher un
 prospect de sa vente. La clé secrète vit dans .env (`PSEUDONYMIZATION_KEY`),
 n'est jamais versionnée, et doit rester stable dans le temps.
 
@@ -53,10 +53,12 @@ def _is_empty(value) -> bool:
     return str(value).strip() == ""
 
 
-def pseudonymize(value, kind: str = "name", length: int = 6) -> str | None:
-    """Code pseudonyme déterministe (ex. `CLI_a3f9c1`), ou None si valeur vide.
+def pseudonymize(value, kind: str = "name", length: int = 12) -> str | None:
+    """Code pseudonyme déterministe (ex. `CLI_a3f9c1b2e4`), ou None si valeur vide.
 
     `kind` : "name" (préfixe CLI) ou "phone" (préfixe TEL, chiffres seuls).
+    `length` : longueur du hex tronqué (12 = 48 bits : collisions négligeables
+    à l'échelle d'une agence).
     """
     if _is_empty(value):
         return None

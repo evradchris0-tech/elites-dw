@@ -31,12 +31,12 @@ def test_entrees_differentes_codes_differents():
 
 
 def test_format_du_code_nom():
-    assert re.fullmatch(r"CLI_[0-9a-f]{6}", pseudonymize("Nkeng Paul"))
+    assert re.fullmatch(r"CLI_[0-9a-f]{12}", pseudonymize("Nkeng Paul"))
 
 
 def test_telephone_espaces_ignores_et_format():
     assert pseudonymize("6 52 13 12 44", kind="phone") == pseudonymize("652131244", kind="phone")
-    assert re.fullmatch(r"TEL_[0-9a-f]{6}", pseudonymize("652131244", kind="phone"))
+    assert re.fullmatch(r"TEL_[0-9a-f]{12}", pseudonymize("652131244", kind="phone"))
 
 
 def test_valeur_vide_retourne_none():

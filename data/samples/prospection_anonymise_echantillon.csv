@@ -1,31 +1,31 @@
 source_file,source_row,Date,Nom et prenom,Numero,Statut
-Prospection_AGENT-A_2024.xlsx,2,2024-01-04 00:00:00,CLI_23a21a,TEL_8adf15,visa ok
-Prospection_AGENT-A_2024.xlsx,3,2024-01-26 00:00:00,CLI_4d2d71,TEL_b0fda1,en attente
-Prospection_AGENT-A_2024.xlsx,4,2024-01-13 00:00:00,CLI_252f88,TEL_a1f322,Visa ok
-Prospection_AGENT-A_2024.xlsx,5,2024-01-22 00:00:00,CLI_95056c,TEL_904be1,en attente
-Prospection_AGENT-A_2024.xlsx,6,2024-01-19 00:00:00,CLI_1fe15c,TEL_0685e0,Procedure en cours
-Prospection_AGENT-A_2024.xlsx,7,2024-01-16 00:00:00,CLI_2711cc,TEL_d85e2c,visa ok
-Prospection_AGENT-A_2024.xlsx,8,2024-01-11 00:00:00,CLI_359abb,TEL_6ef1e5,achat billet
-Prospection_AGENT-A_2024.xlsx,9,2024-01-04 00:00:00,CLI_776494,TEL_ca6133,procedure visa
-Prospection_AGENT-A_2024.xlsx,10,2024-01-25 00:00:00,CLI_1332a6,TEL_a6f0c4,dde visa
-Prospection_AGENT-A_2024.xlsx,11,2024-01-08 00:00:00,CLI_4c630d,TEL_887868,achat billet
-Prospection_AGENT-A_2024.xlsx,12,2024-01-24 00:00:00,CLI_55c32c,TEL_cd5c66,achat billet
-Prospection_AGENT-A_2024.xlsx,13,2024-01-04 00:00:00,CLI_95056c,TEL_7fb2db,achat billet
-Prospection_AGENT-A_2024.xlsx,14,2024-01-26 00:00:00,CLI_5e9dd0,TEL_abd6d7,en attente
-Prospection_AGENT-A_2024.xlsx,15,2024-01-06 00:00:00,CLI_0213a6,TEL_12b7a1,ok
-Prospection_AGENT-A_2024.xlsx,16,2024-01-15 00:00:00,CLI_64d402,TEL_719dfb,procedure visa
-Prospection_AGENT-A_2024.xlsx,17,2024-01-23 00:00:00,CLI_616db1,TEL_2cf6d3,procedure visa
-Prospection_AGENT-A_2024.xlsx,18,2024-01-28 00:00:00,CLI_db8682,TEL_4d0ff6,achat billet
-Prospection_AGENT-A_2024.xlsx,19,2024-01-28 00:00:00,CLI_db8682,TEL_4d0ff6,visa ok
-Prospection_AGENT-A_2024.xlsx,20,2024-01-18 00:00:00,CLI_7b7119,TEL_b16735,Visa ok
-Prospection_AGENT-A_2024.xlsx,21,2024-01-24 00:00:00,CLI_4c630d,TEL_375f74,Procedure en cours
-Prospection_AGENT-A_2024.xlsx,22,2024-01-09 00:00:00,CLI_55c32c,TEL_aa9bb8,dde visa
-Prospection_AGENT-A_2024.xlsx,23,2024-01-13 00:00:00,CLI_03bf95,TEL_f1c9f6,procedure visa
-Prospection_AGENT-A_2024.xlsx,24,2024-01-10 00:00:00,CLI_756262,TEL_546c38,dde visa
-Prospection_AGENT-A_2024.xlsx,25,2024-01-26 00:00:00,CLI_765c9a,TEL_b3e46c,Procedure en cours
-Prospection_AGENT-A_2024.xlsx,77,2024-01-21 00:00:00,CLI_17a122,TEL_10d87b,visa ok
-Prospection_AGENT-A_2024.xlsx,26,2024-01-08 00:00:00,CLI_d50e70,TEL_1143ad,en attente
-Prospection_AGENT-A_2024.xlsx,27,2024-01-23 00:00:00,CLI_10b58f,TEL_8cfb2f,achat billet
-Prospection_AGENT-A_2024.xlsx,28,2024-01-20 00:00:00,CLI_92d0ce,TEL_a65f29,
-Prospection_AGENT-A_2024.xlsx,29,2024-01-11 00:00:00,CLI_52c5f1,TEL_43a73a,en attente
-Prospection_AGENT-A_2024.xlsx,30,2024-01-23 00:00:00,CLI_71ab8c,TEL_875347,ok
+Prospection_AGENT-A_2024.xlsx,2,2024-01-04 00:00:00,CLI_23a21a4c22c9,TEL_8adf15cf07e2,visa ok
+Prospection_AGENT-A_2024.xlsx,3,2024-01-26 00:00:00,CLI_4d2d7179508a,TEL_b0fda1c25bfb,en attente
+Prospection_AGENT-A_2024.xlsx,4,2024-01-13 00:00:00,CLI_252f8897ef9e,TEL_a1f322d2b52b,Visa ok
+Prospection_AGENT-A_2024.xlsx,5,2024-01-22 00:00:00,CLI_95056cdf64c8,TEL_904be1102c8d,en attente
+Prospection_AGENT-A_2024.xlsx,6,2024-01-19 00:00:00,CLI_1fe15c789c43,TEL_0685e07830ac,Procedure en cours
+Prospection_AGENT-A_2024.xlsx,7,2024-01-16 00:00:00,CLI_2711cc2cdde8,TEL_d85e2ce44699,visa ok
+Prospection_AGENT-A_2024.xlsx,8,2024-01-11 00:00:00,CLI_359abb7c9a3d,TEL_6ef1e5dd3a33,achat billet
+Prospection_AGENT-A_2024.xlsx,9,2024-01-04 00:00:00,CLI_776494dbeeaf,TEL_ca6133da69cb,procedure visa
+Prospection_AGENT-A_2024.xlsx,10,2024-01-25 00:00:00,CLI_1332a670ca35,TEL_a6f0c4cd4663,dde visa
+Prospection_AGENT-A_2024.xlsx,11,2024-01-08 00:00:00,CLI_4c630d622de0,TEL_88786827143b,achat billet
+Prospection_AGENT-A_2024.xlsx,12,2024-01-24 00:00:00,CLI_55c32c97bc3f,TEL_cd5c66277129,achat billet
+Prospection_AGENT-A_2024.xlsx,13,2024-01-04 00:00:00,CLI_95056cdf64c8,TEL_7fb2db6c44ce,achat billet
+Prospection_AGENT-A_2024.xlsx,14,2024-01-26 00:00:00,CLI_5e9dd065f710,TEL_abd6d7b07dae,en attente
+Prospection_AGENT-A_2024.xlsx,15,2024-01-06 00:00:00,CLI_0213a6fe1cd1,TEL_12b7a16dbfdd,ok
+Prospection_AGENT-A_2024.xlsx,16,2024-01-15 00:00:00,CLI_64d402b9ad05,TEL_719dfbb648fc,procedure visa
+Prospection_AGENT-A_2024.xlsx,17,2024-01-23 00:00:00,CLI_616db1a9c126,TEL_2cf6d343d277,procedure visa
+Prospection_AGENT-A_2024.xlsx,18,2024-01-28 00:00:00,CLI_db868290dfd0,TEL_4d0ff68f5254,achat billet
+Prospection_AGENT-A_2024.xlsx,19,2024-01-28 00:00:00,CLI_db868290dfd0,TEL_4d0ff68f5254,visa ok
+Prospection_AGENT-A_2024.xlsx,20,2024-01-18 00:00:00,CLI_7b7119f94166,TEL_b167351998fb,Visa ok
+Prospection_AGENT-A_2024.xlsx,21,2024-01-24 00:00:00,CLI_4c630d622de0,TEL_375f74b1708a,Procedure en cours
+Prospection_AGENT-A_2024.xlsx,22,2024-01-09 00:00:00,CLI_55c32c97bc3f,TEL_aa9bb849e5cb,dde visa
+Prospection_AGENT-A_2024.xlsx,23,2024-01-13 00:00:00,CLI_03bf953276b0,TEL_f1c9f6490572,procedure visa
+Prospection_AGENT-A_2024.xlsx,24,2024-01-10 00:00:00,CLI_756262f56855,TEL_546c384d46a9,dde visa
+Prospection_AGENT-A_2024.xlsx,25,2024-01-26 00:00:00,CLI_765c9a46eaaa,TEL_b3e46c991835,Procedure en cours
+Prospection_AGENT-A_2024.xlsx,77,2024-01-21 00:00:00,CLI_17a122fed6d4,TEL_10d87bc5c640,visa ok
+Prospection_AGENT-A_2024.xlsx,26,2024-01-08 00:00:00,CLI_d50e70412176,TEL_1143adf3d866,en attente
+Prospection_AGENT-A_2024.xlsx,27,2024-01-23 00:00:00,CLI_10b58f2c533c,TEL_8cfb2fb322c0,achat billet
+Prospection_AGENT-A_2024.xlsx,28,2024-01-20 00:00:00,CLI_92d0ce9fdd3e,TEL_a65f293d8ea4,
+Prospection_AGENT-A_2024.xlsx,29,2024-01-11 00:00:00,CLI_52c5f14112ed,TEL_43a73a04afe9,en attente
+Prospection_AGENT-A_2024.xlsx,30,2024-01-23 00:00:00,CLI_71ab8ccfa368,TEL_875347e738d3,ok
