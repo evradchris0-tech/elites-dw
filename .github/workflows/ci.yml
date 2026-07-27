@@ -6,13 +6,16 @@ on:
 
 jobs:
   lint-and-test:
-    runs-on: ubuntu-latest
+    # Runner Windows + Python 3.14 : reproduit l'environnement de dev (ADR 0002) sur
+    # lequel requirements.txt est figé — il contient des paquets Windows (ex. pywinpty)
+    # qui ne s'installeraient pas sur ubuntu. La CI valide ainsi l'environnement réel.
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.14"
 
       - name: Installer les dépendances
         run: |
