@@ -7,6 +7,9 @@ __pycache__/
 .coverage
 htmlcov/
 
+# --- Rapports générés (qualité) ---
+reports/
+
 # --- Secrets / configuration locale ---
 .env
 
