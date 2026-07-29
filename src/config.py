@@ -26,6 +26,7 @@ class Settings(BaseSettings):
 
     # Optionnelles à ce stade (requises plus tard : M9 / M6)
     anthropic_api_key: str = ""
+    gemini_api_key: str = ""        # fournisseur LLM retenu pour la phase de test (M9)
     readonly_database_url: str = ""
 
 
