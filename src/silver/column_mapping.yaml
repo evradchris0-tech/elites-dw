@@ -1,0 +1,56 @@
+# Résolution de la dérive de schéma (M3).
+# Clés = noms de colonnes d'origine NORMALISÉS (minuscule, sans accents, espaces réduits).
+# Valeurs = nom canonique. Toute colonne inconnue (hors traçabilité) déclenchera une
+# erreur explicite dans transform.py — on veut être prévenu d'une nouveauté, pas l'ignorer.
+
+prospection:
+  "date": date
+  "nom et prenom": nom_prenom
+  "noms": nom_prenom
+  "lieu de prospection": lieu_prospection
+  "statut prospect": statut_prospect
+  "numero": telephone
+  "telephone": telephone
+  "tel": telephone
+  "type visa": type_visa
+  "statut": statut_dossier
+  "pays/ville destination": destination
+  "destination": destination
+  "aeroport depart": aeroport_depart
+  "dates de voyage": dates_voyage
+  "date de voyage": dates_voyage
+  "commentaires": commentaires
+  "date de rdv": date_rdv
+  "date de rendez-vous": date_rdv
+  "dv": dv
+  "nombre de relances": nombre_relances
+  "maj": maj
+  "m.a.j": maj
+
+ventes:
+  "date": date
+  "noms": nom_prenom
+  "parcours": parcours
+  "compagnie": compagnie
+  "numero de billet": numero_billet
+  "tarif sans dv": tarif_sans_dv
+  "tarif avec dv": tarif_avec_dv
+  "commission": commission
+  "commissions iata": commission_iata
+  "frais emission": frais_emission
+  "demarcheur": demarcheur
+  "ca de ventes": ca_de_ventes
+  "agent": agent
+
+caisse:
+  "date": date
+  "motif": motif
+  # colonnes-catégories : la catégorie sera déduite de la colonne où figure le montant
+  "depenses": depenses
+  "versement bancaire": versement_bancaire
+  "versement /virement /deposit bancaire": versement_bancaire
+  "virement compte iata": virement_iata
+  "salaire": salaire
+  "sorties promoteurs": sorties_promoteurs
+  "sortie promoteurs": sorties_promoteurs
+  "approvisionnement caisse": approvisionnement_caisse
